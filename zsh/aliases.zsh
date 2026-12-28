@@ -19,7 +19,8 @@ alias tf='terraform'
 
 alias ksl='kubectl get pods --show-labels'
 
-alias stripcolor='gsed -r "s/\x1B\[([0-9]{1,2}(;[0-9]{1,2})?)?[mGK]//g"'
+# alias stripcolor='gsed -r "s/\x1B\[([0-9]{1,2}(;[0-9]{1,2})?)?[mGK]//g"'
+alias stripcolor="perl -pe 's/\e\[[0-9;]*[mGKHF]//g'"
 
 [[ $commands[ag] ]] && alias ack=ag  # ag is faster, but I have so much muscle memory around ack
 [[ $commands[rg] ]] && alias ack=rg
