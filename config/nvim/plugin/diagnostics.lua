@@ -6,7 +6,9 @@ vim.diagnostic.config({
   virtual_text = false,
   severity_sort = true,
   jump = {
-    float = true,
+    on_jump = function(_, bufnr)
+      vim.diagnostic.open_float({ bufnr = bufnr })
+    end,
   },
   -- virtual_lines = { current_line = true },
   float = {
