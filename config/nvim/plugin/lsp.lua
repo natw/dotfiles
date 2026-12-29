@@ -1,24 +1,12 @@
 -- require("vim.lsp.log").set_format_func(vim.inspect)
 -- vim.lsp.set_log_level("debug")
 
-vim.lsp.enable({
-  "arduino_language_server",
-  "bashls",
-  "clangd",
-  "clojure-lsp",
-  "gleam",
-  "gopls",
-  "lua_ls",
-  "nimlangserver",
-  "sorbet",
-  "terraformls",
-  "tflint",
-  "ty",
-  "vimls",
-  "yamlls",
-  "zls",
-  "zuban",
-})
+-- enable every lsp configured in `lsp/`
+local lsp_files = vim.api.nvim_get_runtime_file('lsp/*.lua', true)
+local servers = vim.tbl_map(function(path)
+  return vim.fn.fnamemodify(path, ':t:r')
+end, lsp_files)
+vim.lsp.enable(servers)
 
 vim.lsp.config("*", {
   root_markers = { ".git" },
