@@ -13,6 +13,7 @@ vim.lsp.enable({
   "sorbet",
   "terraformls",
   "tflint",
+  "ty",
   "vimls",
   "yamlls",
   "zls",
